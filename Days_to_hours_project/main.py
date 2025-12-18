@@ -32,6 +32,6 @@ while user_input != "exit":
     
     for num_of_days_element in set(user_input.split(", ")):
        
-        validate_and_execute()  
+        validate_and_execute()
     
     
