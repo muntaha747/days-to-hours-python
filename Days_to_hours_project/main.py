@@ -1,15 +1,19 @@
-calculation_to_units = 24
-name_of_unit = "hours"
+# calculation_to_units = 24
+# name_of_unit = "hours"
 
-def days_to_unit(num_of_days):
-    return f"{num_of_days} days are {num_of_days * calculation_to_units} {name_of_unit}"
-
+def days_to_unit(num_of_days, conversion_unit):
+    if conversion_unit == "hours":
+        return f"{num_of_days} days are {num_of_days * 24} hours"
+    elif conversion_unit == "minutes":
+        return f"{num_of_days} days are {num_of_days * 24 * 60} minutes"
+    else:
+        print ("unsupported unit")
 def validate_and_execute():
     try:
-        user_input_number = int(num_of_days_element)
+        user_input_number = int(days_to_unit_dictionary["days"])
 
         if user_input_number > 0:
-            calculated_value = days_to_unit(user_input_number)
+            calculated_value = days_to_unit(user_input_number, days_to_unit_dictionary["unit"])
             print(calculated_value)
 
         elif user_input_number == 0:
@@ -24,14 +28,22 @@ def validate_and_execute():
 
 user_input = ""
 while user_input != "exit":
-    user_input = input("Hey user enter a number of days as a comma separated and we will provide you the days into hours!\n")
-    list_of_days = (user_input.split(", ")) #--------> we have stored list in variable.
-    print (set(list_of_days))
-    print (type(set(list_of_days)))
+    user_input = input("Hey user enter a number of days and conversion unit!\n")
+    days_and_unit = (user_input.split(":")) #--------> we have stored list in variable.
+    print (days_and_unit)
+    days_to_unit_dictionary = {"days": days_and_unit[0], "unit":"days_and_unit[1]"}
+    print (days_to_unit_dictionary)
+    validate_and_execute()
     
+    # for num_of_days_element in set(user_input.split(", ")):
     
-    for num_of_days_element in set(user_input.split(", ")):
-       
-        validate_and_execute()
-    
-    
+# """ Built in functions we used in this Project.
+# print ()
+# input()
+# set()
+# int()
+# type()
+# we also used a function which will be directly on the value "2,3".split()
+# .isdigit()"""
+
+
